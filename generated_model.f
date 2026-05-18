@@ -1,0 +1,92 @@
+      PROGRAM BOMSCH
+C
+C     GENERATED FORTRAN 77 DEMONSTRATION MODEL
+C     DATA DICTIONARY
+C     NX     NUMBER OF ONE-DIMENSIONAL GRID CELLS
+C     NT     NUMBER OF TIME STEPS
+C     A      ATMOSPHERIC ANOMALY STATE VARIABLE
+C     A2     NEXT-STEP ATMOSPHERIC ANOMALY
+C     M      MOISTURE OR SOIL RESERVOIR STATE VARIABLE
+C     M2     NEXT-STEP MOISTURE STATE VARIABLE
+C     R      EVENT INTENSITY, E.G. RAIN OR WEATHER INDEX
+C     KAPPA  DIFFUSION COEFFICIENT
+C     DAMP   LINEAR RELAXATION COEFFICIENT
+C     FORC   PERIODIC SYNOPTIC-SCALE FORCING AMPLITUDE
+C     NOISE  STOCHASTIC WEATHER NOISE AMPLITUDE
+C     EVAP   MOISTURE LOSS COEFFICIENT
+C     RC     EVENT THRESHOLD CONVERSION COEFFICIENT
+C
+      INTEGER NX,NT,I,T,K,ISEED
+      PARAMETER (NX=60,NT=240)
+      REAL A(NX),A2(NX),M(NX),M2(NX),R(NX)
+      REAL PI,KAPPA,DAMP,FORC,NOISE,EVAP,RC
+      REAL DIFF,PHASE,RAND,MEANA,MEANM,EVENT
+      REAL X,BASE,THRESH
+C
+      PI = 3.14159265
+      KAPPA = 0.07000
+      DAMP = 0.02600
+      FORC = 0.08000
+      NOISE = 0.09000
+      EVAP = 0.01600
+      RC = 0.26000
+      THRESH = 1.00000
+      ISEED = 89306
+C
+      OPEN(20,FILE='simulation.csv',STATUS='UNKNOWN')
+      WRITE(20,1000)
+ 1000 FORMAT('step,mean_anomaly,mean_moisture,event_index')
+C
+      DO 10 I = 1,NX
+         X = FLOAT(I) / FLOAT(NX)
+         A(I) = 0.15000 * SIN(2.00000 * PI * X)
+         M(I) = 0.65000 + 0.10000 * COS(2.00000 * PI * X)
+         R(I) = 0.00000
+   10 CONTINUE
+C
+      DO 200 T = 1,NT
+         DO 100 I = 2,NX-1
+            K = ISEED / 127773
+            ISEED = 16807 * (ISEED - K * 127773) - 2836 * K
+            IF (ISEED .LT. 0) ISEED = ISEED + 2147483647
+            RAND = FLOAT(ISEED) * 4.656612875E-10
+            PHASE = 6.2831853 * FLOAT(T) / 90.00000
+            BASE = FORC * SIN(PHASE + 0.12000 * FLOAT(I))
+            DIFF = KAPPA * (A(I-1) - 2.00000*A(I) + A(I+1))
+            A2(I) = A(I) + DIFF - DAMP*A(I)
+            A2(I) = A2(I) + BASE + NOISE*(RAND - 0.50000)
+            M2(I) = M(I) + 0.03000*AMAX1(0.00000,A2(I))
+            M2(I) = M2(I) - EVAP*M(I)
+            IF (M2(I) .GT. THRESH) THEN
+               R(I) = RC * (M2(I)-THRESH) * (M2(I)-THRESH)
+               M2(I) = M2(I) - 0.25000 * R(I)
+            ELSE
+               R(I) = 0.00000
+            ENDIF
+  100    CONTINUE
+C
+         A2(1) = A2(2)
+         A2(NX) = A2(NX-1)
+         M2(1) = M2(2)
+         M2(NX) = M2(NX-1)
+C
+         MEANA = 0.00000
+         MEANM = 0.00000
+         EVENT = 0.00000
+         DO 120 I = 1,NX
+            A(I) = A2(I)
+            M(I) = M2(I)
+            MEANA = MEANA + A(I)
+            MEANM = MEANM + M(I)
+            EVENT = EVENT + R(I)
+  120    CONTINUE
+         MEANA = MEANA / FLOAT(NX)
+         MEANM = MEANM / FLOAT(NX)
+         EVENT = EVENT / FLOAT(NX)
+         WRITE(20,1010) T,MEANA,MEANM,EVENT
+ 1010    FORMAT(I5,',',F12.5,',',F12.5,',',F12.5)
+  200 CONTINUE
+C
+      CLOSE(20)
+      STOP
+      END

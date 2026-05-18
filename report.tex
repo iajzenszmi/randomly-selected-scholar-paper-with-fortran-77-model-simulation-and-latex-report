@@ -1,0 +1,88 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{array}
+\usepackage{url}
+\title{Random Bureau of Meteorology Scholar Paper to Fortran 77 Model}
+\author{Automated metadata search, Fortran 77 simulation, and LaTeX report}
+\date{\today}
+\begin{document}
+\maketitle
+
+\section*{Selected paper metadata}
+\begin{tabular}{>{\bfseries}p{0.22\linewidth}p{0.72\linewidth}}
+Source & OpenAlex \\
+Title & A seasonal water availability prediction service: opportunities and challenges \\
+Year & 2009 \\
+Authors & Neil Plummer, Narendra Tuteja, Quan J. Wang, E Wang, David Robertson, Senlin Zhou, Andrew Schepen, Oscar Alves \\
+Venue & Congress on Modelling and Simulation \\
+DOI &  \\
+URL & \url{https://findanexpert.unimelb.edu.au/scholarlywork/1189786-a-seasonal-water-availability-prediction-service--opportunities-and-challenges} \\
+\end{tabular}
+
+\section*{Abstract or metadata summary}
+The purpose of this paper is to outline a proposed seasonal water availability prediction service and, in particular, to describe the modelling components behind the service and their future development. In terms of its climate, Australia has experienced a remarkable decade. The continent has had its warmest period since records began and southern areas have been extremely dry. A seasonal water availability prediction service has been needed in Australia for many years and the Australian Government's recent investment in water information will help address this need. A seasonal climate prediction service has been operating in the Bureau of Meteorology since 1989 but its primary focus has been on rainfall and temperature rather than water availability. Reliable seasonal predictions of streamflows are highly valuable and will have uses for providing water allocation outlooks, informing water markets, planning and managing water use and managing drought. The seasonal water availability prediction service will rely on the development and integration of a number of modelling systems. A statistical prediction system will be based on a Bayesian Joint Probability modelling approach and is...
+
+\section*{Important limitation}
+This is a demonstration model generated from public bibliographic metadata.
+It is not a reproduction of the selected paper's full method, data, or results.
+For a real scientific reproduction, read the full paper, extract its governing
+equations, data sources, calibration procedure, and validation metrics.
+
+\section*{Generated model type}
+The keyword classifier selected: \textbf{rainfall and moisture-threshold model}.
+The Fortran 77 code implements a one-dimensional stochastic
+advection-free diffusion--relaxation anomaly model coupled to a moisture
+reservoir and threshold event index.
+
+\section*{Model parameters}
+\begin{tabular}{lrrrrrr}
+KAPPA & DAMP & FORC & NOISE & EVAP & RC \\
+0.07000 & 0.02600 & 0.08000 & 0.09000 & 0.01600 & 0.26000 \\
+\end{tabular}
+
+\section*{Summary statistics}
+\begin{tabular}{lrrrr}
+Variable & Min & Max & Mean & Last \\
+mean\_anomaly & -0.12573 & 0.17576 & 0.03004 & -0.01212 \\
+mean\_moisture & 0.60256 & 0.73311 & 0.66487 & 0.68064 \\
+event\_index & 0.00000 & 0.00450 & 0.00047 & 0.00001 \\
+\end{tabular}
+
+\section*{Selected simulation rows}
+\begin{tabular}{rrrr}
+Step & Mean anomaly & Mean moisture & Event index \\
+1 & 0.00414 & 0.64160 & 0.00000 \\
+21 & 0.13494 & 0.62614 & 0.00000 \\
+41 & 0.12356 & 0.72236 & 0.00387 \\
+61 & -0.04019 & 0.71604 & 0.00202 \\
+81 & -0.10698 & 0.66779 & 0.00000 \\
+101 & 0.02077 & 0.63207 & 0.00000 \\
+121 & 0.14574 & 0.66526 & 0.00000 \\
+141 & 0.03813 & 0.69479 & 0.00014 \\
+161 & -0.11670 & 0.66257 & 0.00000 \\
+181 & -0.05671 & 0.63496 & 0.00000 \\
+201 & 0.08845 & 0.63005 & 0.00000 \\
+221 & 0.11347 & 0.67721 & 0.00000 \\
+240 & -0.01212 & 0.68064 & 0.00001 \\
+\end{tabular}
+
+\section*{Files produced}
+\begin{itemize}
+\item \texttt{candidate\_papers.json}: retrieved metadata candidates.
+\item \texttt{selected\_paper.json}: the randomly selected paper record.
+\item \texttt{generated\_model.f}: fixed-form Fortran 77 demonstration model.
+\item \texttt{simulation.csv}: numerical output from the Fortran program.
+\item \texttt{compile.log}, \texttt{run.log}, \texttt{pdflatex.log}: build logs.
+\end{itemize}
+
+\section*{Build log summary}
+\begin{verbatim}
+
+
+
+\end{verbatim}
+
+\end{document}

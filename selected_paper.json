@@ -1,0 +1,11 @@
+{
+  "source": "OpenAlex",
+  "title": "A seasonal water availability prediction service: opportunities and challenges",
+  "year": "2009",
+  "authors": "Neil Plummer, Narendra Tuteja, Quan J. Wang, E Wang, David Robertson, Senlin Zhou, Andrew Schepen, Oscar Alves",
+  "venue": "Congress on Modelling and Simulation",
+  "doi": "",
+  "url": "https://findanexpert.unimelb.edu.au/scholarlywork/1189786-a-seasonal-water-availability-prediction-service--opportunities-and-challenges",
+  "abstract": "The purpose of this paper is to outline a proposed seasonal water availability prediction service and, in particular, to describe the modelling components behind the service and their future development. In terms of its climate, Australia has experienced a remarkable decade. The continent has had its warmest period since records began and southern areas have been extremely dry. A seasonal water availability prediction service has been needed in Australia for many years and the Australian Government's recent investment in water information will help address this need. A seasonal climate prediction service has been operating in the Bureau of Meteorology since 1989 but its primary focus has been on rainfall and temperature rather than water availability. Reliable seasonal predictions of streamflows are highly valuable and will have uses for providing water allocation outlooks, informing water markets, planning and managing water use and managing drought. The seasonal water availability prediction service will rely on the development and integration of a number of modelling systems. A statistical prediction system will be based on a Bayesian Joint Probability modelling approach and is expected to provide reliable predictions of 'seasonal' streamflow at lead times of up to several months. Skill (or accuracy) in these predictions will generally exceed those for both temperature and rainfall. In parallel, a 'dynamical' modelling approach will be developed whereby the outputs from climate models will be downscaled to provide the inputs to hydrological models of various degrees of complexity. The key climate models are the Centre for Australian Weather and Climate Research's (CAWCR) Predictive Ocean Atmosphere Model for Australia (POAMA) and, later, the Australian Community C...",
+  "score": 15
+}
